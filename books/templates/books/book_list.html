@@ -1,0 +1,11 @@
+{% extends "books/base.html" %}
+{% block title %}Book Exchange Hub{% endblock %}
+{% block content %}
+<section class="hero"><h1>Pass a good book forward.</h1><p>A community space to share academic textbooks, reference manuals and exam guides. List a book, discover resources and request a borrow or swap.</p>
+{% if user.is_authenticated %}<a class="button" href="{% url 'add_book' %}">List a book</a>{% else %}<a class="button" href="{% url 'signup' %}">Join the exchange</a>{% endif %}</section>
+<div class="section-heading"><h2>Community book catalog</h2><span class="meta">{{ page_obj.paginator.count }} listing(s)</span></div>
+<div class="grid">{% for item in page_obj %}
+<article class="card"><span class="badge {% if item.status == 'Reserved' %}warning{% elif item.status == 'Borrowed' %}muted{% endif %}">{{ item.status }}</span><h2>{{ item.title }}</h2><p class="meta">✍ {{ item.author }}<br>ISBN: {{ item.isbn }}<br>Edition: {{ item.edition }} · Copies: {{ item.copies }}<br>Listed by {{ item.owner.username }}</p><p>{{ item.description|truncatewords:20 }}</p><div class="actions"><a class="button" href="{% url 'book_detail' item.pk %}">View book</a>{% if user == item.owner or user.is_staff %}<a class="button secondary" href="{% url 'edit_book' item.pk %}">Edit</a>{% endif %}</div></article>
+{% empty %}<div class="panel empty">No books have been listed yet. Be the first to share a resource.</div>{% endfor %}</div>
+{% include "books/pagination.html" %}
+{% endblock %}

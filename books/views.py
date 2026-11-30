@@ -40,7 +40,7 @@ from .forms import BookForm, BookRequestForm
 
 def book_list(request):
     items = Book.objects.all().order_by("title")
-    paginator = Paginator(items, 5)
+    paginator = Paginator(items, 3)
     page_obj = paginator.get_page(request.GET.get("page"))
     return render(request, "books/book_list.html", {"page_obj":page_obj})
 
